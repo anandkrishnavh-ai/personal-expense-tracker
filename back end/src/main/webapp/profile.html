@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker - Profile</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="app">
+
+  
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">₹</div>
+      <div>
+        <h2>ExpenseTrack</h2>
+        <span>Finance Manager</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <p class="nav-title">MAIN</p>
+
+      <a href="dashboard" class="nav-item">
+        <span>🏠</span>
+        Dashboard
+      </a>
+
+      <a href="expenses.html" class="nav-item">
+        <span>💸</span>
+        Expenses
+      </a>
+
+      <a href="history.html" class="nav-item">
+        <span>📜</span>
+        History
+      </a>
+
+      <p class="nav-title">MANAGEMENT</p>
+
+      <a href="income.html" class="nav-item">
+        <span>💰</span>
+        Income
+      </a>
+
+      <a href="loans.html" class="nav-item">
+        <span>🏦</span>
+        Loans &amp; Debts
+      </a>
+
+      <a href="categories.html" class="nav-item">
+        <span>🏷️</span>
+        Categories
+      </a>
+
+      <p class="nav-title">ANALYSIS</p>
+
+      <a href="reports.html" class="nav-item">
+        <span>📊</span>
+        Reports
+      </a>
+
+      <p class="nav-title">ACCOUNT</p>
+
+      <a href="profile.html" class="nav-item active">
+        <span>👤</span>
+        Profile
+      </a>
+
+      <a href="settings.html" class="nav-item">
+        <span>⚙️</span>
+        Settings
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="logoutBtn" class="logout-btn">
+        🚪 Logout
+      </button>
+    </div>
+
+  </aside>
+
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <div>
+        <h1>Profile</h1>
+        <p>Your account and financial information.</p>
+      </div>
+      <div class="user-info">
+        <div class="avatar" id="avatarLetter">U</div>
+        <div>
+          <strong id="usernameDisplay">User</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div class="avatar" style="width:60px; height:60px; font-size:24px;" id="profileAvatar">U</div>
+          <div>
+            <h3 id="profileUsername" style="margin:0;">Username</h3>
+            <p style="margin:4px 0 0;">Personal Account</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3>Financial Information</h3>
+          <p>Update your monthly salary and budget.</p>
+        </div>
+      </div>
+
+      <p id="loadingMessage" style="color:#64748b; font-size:14px;">Loading your profile...</p>
+
+      <form id="profileForm" style="display:none;">
+        <div style="margin-bottom:18px;">
+          <label for="salaryInput" style="display:block; font-size:13px; color:#64748b; margin-bottom:6px;">Monthly Salary (₹)</label>
+          <div class="input-row">
+            <input type="number" id="salaryInput" min="0" step="0.01" required>
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label for="budgetInput" style="display:block; font-size:13px; color:#64748b; margin-bottom:6px;">Monthly Budget (₹)</label>
+          <div class="input-row">
+            <input type="number" id="budgetInput" min="0" step="0.01" required>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-action">Save Changes</button>
+        <p id="formMessage" style="margin-top:14px; font-size:14px;"></p>
+      </form>
+    </section>
+
+    <footer>
+      © 2026 Personal Expense Tracker & Budget Management System
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="profile.js"></script>
+</body>
+</html>

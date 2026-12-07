@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account - Personal Expense Tracker</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+        background-color: #E9F2FC;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header {
+        background-color: #1B4FA0;
+        color: #ffffff;
+        text-align: center;
+        padding: 22px 15px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    header p {
+        font-size: 13px;
+        color: #DCE9FB;
+        margin-top: 4px;
+    }
+
+    main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 380px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(27, 79, 160, 0.15);
+        padding: 36px 32px;
+        border-top: 5px solid #2E7BE0;
+    }
+
+    .login-card h2 {
+        color: #1B4FA0;
+        font-size: 22px;
+        margin-bottom: 6px;
+    }
+
+    .login-card .subtitle {
+        color: #5A6678;
+        font-size: 13px;
+        margin-bottom: 26px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1B4FA0;
+        margin-bottom: 6px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 14px;
+        color: #222B38;
+        background-color: #E9F2FC;
+        border: 1px solid #C7DCF5;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group input[type="password"]:focus {
+        border-color: #2E7BE0;
+        box-shadow: 0 0 0 3px rgba(46, 123, 224, 0.15);
+        background-color: #ffffff;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background-color: #2E7BE0;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-top: 6px;
+    }
+
+    .btn-login:hover {
+        background-color: #1B4FA0;
+    }
+
+    .btn-login:disabled {
+        background-color: #9CB8DD;
+        cursor: not-allowed;
+    }
+
+    #message {
+        text-align: center;
+        font-size: 13px;
+        margin-top: 14px;
+        min-height: 16px;
+    }
+
+    #message.success {
+        color: #1E9E5A;
+    }
+
+    #message.error {
+        color: #D64545;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: #5A6678;
+        font-size: 12px;
+        margin: 22px 0 16px;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid #C7DCF5;
+    }
+
+    .divider::before {
+        margin-right: 10px;
+    }
+
+    .divider::after {
+        margin-left: 10px;
+    }
+
+    .signup-text {
+        text-align: center;
+        font-size: 13px;
+        color: #5A6678;
+    }
+
+    .signup-text a {
+        color: #2E7BE0;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .signup-text a:hover {
+        text-decoration: underline;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 12px;
+        color: #5A6678;
+        padding: 16px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Personal Expense Tracker &amp; Budget Management System</h1>
+    <p>Track spending. Manage budgets. Stay in control.</p>
+</header>
+
+<main>
+    <div class="login-card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Sign up to start tracking your expenses</p>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Choose a password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required>
+            </div>
+
+            <button type="submit" class="btn-login" id="registerBtn">CREATE ACCOUNT</button>
+
+            <p id="message"></p>
+        </form>
+
+        <div class="divider">or</div>
+
+        <p class="signup-text">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 Personal Expense Tracker &amp; Budget Management System
+</footer>
+
+<script src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTrack - Income</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+        .income-form {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 2fr auto;
+            gap: 10px;
+        }
+
+        .income-form input,
+        .income-form select {
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid #d7dee9;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .income-form input:focus,
+        .income-form select:focus {
+            border-color: #2563eb;
+        }
+
+        .income-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .income-amount {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .delete-income {
+            border: none;
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 7px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .delete-income:hover {
+            background: #fecaca;
+        }
+
+        @media (max-width: 1100px) {
+            .income-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .income-form,
+            .income-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <div>
+                <h2>ExpenseTrack</h2>
+                <span>Finance Manager</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">MAIN</p>
+
+            <a href="dashboard" class="nav-item">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="expenses.html" class="nav-item">
+                <span>💸</span>
+                Expenses
+            </a>
+
+            <a href="history.html" class="nav-item">
+                <span>📜</span>
+                History
+            </a>
+
+            <p class="nav-title">MANAGEMENT</p>
+
+            <a href="income.html" class="nav-item active">
+                <span>💰</span>
+                Income
+            </a>
+
+            <a href="loans.html" class="nav-item">
+                <span>🏦</span>
+                Loans &amp; Debts
+            </a>
+
+            <a href="categories.html" class="nav-item">
+                <span>🏷️</span>
+                Categories
+            </a>
+
+            <p class="nav-title">ANALYSIS</p>
+
+            <a href="reports.html" class="nav-item">
+                <span>📊</span>
+                Reports
+            </a>
+
+            <p class="nav-title">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                Profile
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+
+            <div>
+
+                <h1>Income</h1>
+
+                <p>
+                    Manage your salary and other sources of income.
+                </p>
+
+            </div>
+
+
+            <div class="user-info">
+
+                <div class="avatar" id="avatar">
+                    U
+                </div>
+
+                <span id="usernameDisplay">
+                    User
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- SUMMARY -->
+        <section class="income-summary">
+
+            <div class="stat-card">
+
+                <span>Total Income</span>
+
+                <strong id="totalIncome">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>This Month</span>
+
+                <strong id="monthlyIncome">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Transactions</span>
+
+                <strong id="incomeTransactions">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD INCOME -->
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>Add Income</h3>
+
+                    <p>
+                        Record salary, freelance income or other earnings.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="incomeForm" class="income-form">
+
+                <input
+                    type="text"
+                    id="incomeSource"
+                    placeholder="Income source"
+                    required
+                >
+
+
+                <input
+                    type="number"
+                    id="incomeAmount"
+                    placeholder="Amount (₹)"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+
+                <input
+                    type="date"
+                    id="incomeDate"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    id="incomeDescription"
+                    placeholder="Description"
+                >
+
+
+                <button
+                    type="submit"
+                    class="primary-action"
+                >
+                    Add Income
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- INCOME HISTORY -->
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>Income History</h3>
+
+                    <p>
+                        Your recorded income transactions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Source</th>
+
+                            <th>Amount</th>
+
+                            <th>Date</th>
+
+                            <th>Description</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="incomeTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="empty-message"
+                            >
+                                Loading income...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const BASE_URL = window.location.pathname.substring(
+        0,
+        window.location.pathname.lastIndexOf("/")
+    );
+
+    function redirectToLogin() {
+        window.location.replace(`${BASE_URL}/login.html`);
+    }
+
+
+/* Today's date */
+function setTodayDate() {
+
+    const today =
+        new Date().toISOString().split("T")[0];
+
+    document.getElementById("incomeDate")
+        .value = today;
+}
+
+
+/* Load income */
+async function loadIncome() {
+
+    try {
+
+        const response =
+            await fetch(
+                `${BASE_URL}/income`
+            );
+
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success ||
+            !Array.isArray(data.income)) {
+
+            console.error(
+                "Invalid income data:",
+                data
+            );
+
+            return;
+        }
+
+
+        displayIncome(data.income);
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        document.getElementById(
+            "incomeTableBody"
+        ).innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="5"
+                    class="empty-message"
+                >
+                    Unable to connect to the server.
+                </td>
+
+            </tr>
+
+        `;
+    }
+}
+
+
+/* Display income */
+function displayIncome(income) {
+
+    const tableBody =
+        document.getElementById(
+            "incomeTableBody"
+        );
+
+
+    tableBody.innerHTML = "";
+
+
+    if (income.length === 0) {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="5"
+                    class="empty-message"
+                >
+                    No income recorded yet.
+                </td>
+
+            </tr>
+
+        `;
+
+    } else {
+
+        income.forEach(item => {
+
+            const row =
+                document.createElement("tr");
+
+
+            row.innerHTML = `
+
+                <td>
+                    ${escapeHtml(item.source)}
+                </td>
+
+                <td class="income-amount">
+                    ₹${Number(item.amount).toFixed(2)}
+                </td>
+
+                <td>
+                    ${escapeHtml(item.date)}
+                </td>
+
+                <td>
+                    ${escapeHtml(item.description || "-")}
+                </td>
+
+                <td>
+
+                    <button
+                        class="delete-income"
+                        onclick="deleteIncome(${item.id})"
+                    >
+                        Delete
+                    </button>
+
+                </td>
+
+            `;
+
+
+            tableBody.appendChild(row);
+
+        });
+
+    }
+
+
+    updateSummary(income);
+}
+
+
+/* Summary */
+function updateSummary(income) {
+
+    const total =
+        income.reduce(
+            (sum, item) =>
+                sum + Number(item.amount),
+            0
+        );
+
+
+    const now =
+        new Date();
+
+
+    const currentMonth =
+        now.getMonth() + 1;
+
+
+    const currentYear =
+        now.getFullYear();
+
+
+    const monthly =
+        income
+            .filter(item => {
+
+                const date =
+                    new Date(item.date);
+
+                return (
+                    date.getMonth() + 1 === currentMonth &&
+                    date.getFullYear() === currentYear
+                );
+
+            })
+            .reduce(
+                (sum, item) =>
+                    sum + Number(item.amount),
+                0
+            );
+
+
+    document.getElementById(
+        "totalIncome"
+    ).textContent =
+        `₹${total.toFixed(2)}`;
+
+
+    document.getElementById(
+        "monthlyIncome"
+    ).textContent =
+        `₹${monthly.toFixed(2)}`;
+
+
+    document.getElementById(
+        "incomeTransactions"
+    ).textContent =
+        income.length;
+}
+
+
+/* Add income */
+document
+    .getElementById("incomeForm")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+
+        const source =
+            document.getElementById(
+                "incomeSource"
+            ).value.trim();
+
+
+        const amount =
+            parseFloat(
+                document.getElementById(
+                    "incomeAmount"
+                ).value
+            );
+
+
+        const date =
+            document.getElementById(
+                "incomeDate"
+            ).value;
+
+
+        const description =
+            document.getElementById(
+                "incomeDescription"
+            ).value.trim();
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${BASE_URL}/income`,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+
+                            source,
+                            amount,
+                            date,
+                            description
+
+                        })
+
+                    }
+                );
+
+
+            if (response.status === 401) {
+                redirectToLogin();
+                return;
+            }
+
+
+            const data =
+                await response.json();
+
+
+            if (!data.success) {
+
+                alert(data.message ||
+                      "Unable to add income.");
+
+                return;
+            }
+
+
+            document
+                .getElementById("incomeForm")
+                .reset();
+
+
+            setTodayDate();
+
+            loadIncome();
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Unable to connect to the server."
+            );
+
+        }
+
+    });
+
+
+/* Delete income */
+async function deleteIncome(id) {
+
+    if (!confirm(
+        "Delete this income record?"
+    )) {
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${BASE_URL}/income?id=${encodeURIComponent(id)}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            alert(
+                data.message ||
+                "Unable to delete income."
+            );
+
+            return;
+        }
+
+
+        loadIncome();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to connect to the server."
+        );
+
+    }
+}
+
+
+/* Escape HTML */
+function escapeHtml(value) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value ?? "";
+
+    return div.innerHTML;
+}
+
+
+/* Logout */
+    async function logout() {
+
+        try {
+            await fetch(`${BASE_URL}/logout`, {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
+
+        window.location.replace(`${BASE_URL}/login.html`);
+    }
+
+
+/* Start */
+setTodayDate();
+loadIncome();
+
+</script>
+
+</body>
+
+</html>

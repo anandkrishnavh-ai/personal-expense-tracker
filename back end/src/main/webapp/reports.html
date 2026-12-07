@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker - Reports</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="app">
+
+  
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">₹</div>
+      <div>
+        <h2>ExpenseTrack</h2>
+        <span>Finance Manager</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <p class="nav-title">MAIN</p>
+
+      <a href="dashboard" class="nav-item">
+        <span>🏠</span>
+        Dashboard
+      </a>
+
+      <a href="expenses.html" class="nav-item">
+        <span>💸</span>
+        Expenses
+      </a>
+
+      <a href="history.html" class="nav-item">
+        <span>📜</span>
+        History
+      </a>
+
+      <p class="nav-title">MANAGEMENT</p>
+
+      <a href="income.html" class="nav-item">
+        <span>💰</span>
+        Income
+      </a>
+
+      <a href="loans.html" class="nav-item">
+        <span>🏦</span>
+        Loans &amp; Debts
+      </a>
+
+      <a href="categories.html" class="nav-item">
+        <span>🏷️</span>
+        Categories
+      </a>
+
+      <p class="nav-title">ANALYSIS</p>
+
+      <a href="reports.html" class="nav-item active">
+        <span>📊</span>
+        Reports
+      </a>
+
+      <p class="nav-title">ACCOUNT</p>
+
+      <a href="profile.html" class="nav-item">
+        <span>👤</span>
+        Profile
+      </a>
+
+      <a href="settings.html" class="nav-item">
+        <span>⚙️</span>
+        Settings
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="logoutBtn" class="logout-btn">
+        🚪 Logout
+      </button>
+    </div>
+
+  </aside>
+
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <div>
+        <h1>Reports</h1>
+        <p>Analyze your spending, income and loans.</p>
+      </div>
+      <div class="user-info">
+        <div class="avatar" id="avatarLetter">U</div>
+        <div>
+          <strong id="usernameDisplay">User</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="history-filters">
+        <select id="rangeSelect">
+          <option value="all">All time</option>
+          <option value="thisMonth">This month</option>
+          <option value="lastMonth">Last month</option>
+        </select>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Total Income</span>
+          <strong id="totalIncome">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Expenses</span>
+          <strong id="totalExpenses">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Balance</span>
+          <strong id="balanceValue">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Outstanding Loans</span>
+          <strong id="outstandingLoans">₹0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Spending by Category</h2>
+        <p>Where your expenses are going, for the selected period.</p>
+      </div>
+      <div id="categoryBreakdown"></div>
+      <p id="categoryEmptyMessage" class="empty-message" style="display:none;">No expenses in this period.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Income vs Expenses</h2>
+      </div>
+      <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="stat-card">
+          <span>Income</span>
+          <strong id="ieIncome">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Expenses</span>
+          <strong id="ieExpenses">₹0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Recent Transactions</h2>
+        <p>Your most recent income and expense entries.</p>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Title / Source</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsBody"></tbody>
+        </table>
+      </div>
+      <p id="transactionsEmptyMessage" class="empty-message" style="display:none;">No transactions in this period.</p>
+    </section>
+
+    <footer>
+      © 2026 Personal Expense Tracker & Budget Management System
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="reports.js"></script>
+</body>
+</html>

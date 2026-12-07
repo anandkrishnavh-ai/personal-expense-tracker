@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loans & Debts - ExpenseTrack</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+        .loan-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .loan-stat {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        }
+
+        .loan-stat span {
+            display: block;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .loan-stat strong {
+            font-size: 25px;
+            color: #172033;
+        }
+
+        .loan-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .loan-form input,
+        .loan-form select,
+        .loan-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d9e0ea;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .loan-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .loan-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .loan-type {
+            display: flex;
+            gap: 10px;
+        }
+
+        .loan-type label {
+            flex: 1;
+            border: 1px solid #d9e0ea;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .loan-type input {
+            width: auto;
+            margin-right: 6px;
+        }
+
+        .loan-submit {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .loan-submit:hover {
+            background: #1d4ed8;
+        }
+
+        .loan-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .loan-table th,
+        .loan-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+
+        .loan-table th {
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .loan-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .borrowed {
+            background: #fff4e5;
+            color: #b45309;
+        }
+
+        .lent {
+            background: #e8f7ee;
+            color: #15803d;
+        }
+
+        .status-pending {
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .empty-loans {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        @media (max-width: 900px) {
+            .loan-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-form {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-form .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <div>
+                <h2>ExpenseTrack</h2>
+                <span>Finance Manager</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">MAIN</p>
+
+            <a href="dashboard" class="nav-item">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="expenses.html" class="nav-item">
+                <span>💸</span>
+                Expenses
+            </a>
+
+            <a href="history.html" class="nav-item">
+                <span>📜</span>
+                History
+            </a>
+
+            <p class="nav-title">MANAGEMENT</p>
+
+            <a href="income.html" class="nav-item">
+                <span>💰</span>
+                Income
+            </a>
+
+            <a href="loans.html" class="nav-item active">
+                <span>🏦</span>
+                Loans &amp; Debts
+            </a>
+
+            <a href="categories.html" class="nav-item">
+                <span>🏷️</span>
+                Categories
+            </a>
+
+            <p class="nav-title">ANALYSIS</p>
+
+            <a href="reports.html" class="nav-item">
+                <span>📊</span>
+                Reports
+            </a>
+
+            <p class="nav-title">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                Profile
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Loans &amp; Debts</h1>
+                <p>Track money you borrowed or lent to others.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">D</div>
+                <span id="usernameDisplay">demo</span>
+            </div>
+        </header>
+
+
+        <!-- SUMMARY -->
+        <section class="loan-summary">
+
+            <div class="loan-stat">
+                <span>Total Borrowed</span>
+                <strong id="borrowedAmount">₹0.00</strong>
+            </div>
+
+            <div class="loan-stat">
+                <span>Total Lent</span>
+                <strong id="lentAmount">₹0.00</strong>
+            </div>
+
+            <div class="loan-stat">
+                <span>Outstanding</span>
+                <strong id="outstandingAmount">₹0.00</strong>
+            </div>
+
+        </section>
+
+
+        <!-- ADD LOAN -->
+        <section class="card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Add Loan / Debt</h2>
+                    <p>Record money borrowed or lent.</p>
+                </div>
+            </div>
+
+            <form class="loan-form" id="loanForm">
+
+                <div class="full-width">
+                    <div class="loan-type">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="loanType"
+                                value="Borrowed"
+                                checked
+                            >
+                            🏦 Money Borrowed
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="loanType"
+                                value="Lent"
+                            >
+                            💰 Money Lent
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <input
+                    type="text"
+                    id="person"
+                    placeholder="Person / Source"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount (₹)"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="loanDate"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="dueDate"
+                >
+
+                <textarea
+                    id="description"
+                    class="full-width"
+                    placeholder="Description"
+                ></textarea>
+
+                <div class="full-width">
+                    <button type="submit" class="loan-submit">
+                        Add Loan / Debt
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section class="card" style="margin-top: 24px;">
+
+            <div class="section-header">
+                <div>
+                    <h2>Loan &amp; Debt History</h2>
+                    <p>Your recorded loans and debts.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table class="loan-table">
+
+                    <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Person / Source</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="loanTableBody">
+
+                    <tr>
+                        <td colspan="7" class="empty-loans">
+                            No loans or debts recorded yet.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+    
+<script>
+
+    const BASE_URL = window.location.pathname.substring(
+        0,
+        window.location.pathname.lastIndexOf("/")
+    );
+
+    function redirectToLogin() {
+        window.location.replace(`${BASE_URL}/login.html`);
+    }
+
+
+// Set today's date
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("loanDate").value = today;
+
+
+// =====================================
+// LOAD LOANS FROM JAVA BACKEND
+// =====================================
+
+async function loadLoans() {
+
+    try {
+
+        const response = await fetch(`${BASE_URL}/loans`);
+
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
+        const data = await response.json();
+
+        console.log("Loans received:", data);
+
+        if (!data.success) {
+            console.error(data.message);
+            return;
+        }
+
+        displayLoans(data.loans);
+
+        updateSummary(data.loans);
+
+    } catch (error) {
+
+        console.error("Cannot load loans:", error);
+
+    }
+}
+
+
+// =====================================
+// DISPLAY LOANS
+// =====================================
+
+function displayLoans(loans) {
+
+    const tableBody =
+        document.getElementById("loanTableBody");
+
+    tableBody.innerHTML = "";
+
+
+    if (!loans || loans.length === 0) {
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-loans">
+                    No loans or debts recorded yet.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    loans.forEach(function(loan) {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>
+                <span class="loan-badge ${
+                    loan.type === "Borrowed"
+                    ? "borrowed"
+                    : "lent"
+                }">
+                    ${loan.type}
+                </span>
+            </td>
+
+            <td>${loan.person}</td>
+
+            <td>₹${Number(loan.amount).toFixed(2)}</td>
+
+            <td>${loan.loanDate}</td>
+
+            <td>${loan.dueDate || "-"}</td>
+
+            <td>
+                <span class="loan-badge status-pending">
+                    ${loan.status}
+                </span>
+            </td>
+
+            
+<td>
+    <button
+        onclick="updateLoanStatus(${loan.id}, '${loan.status}')"
+        style="
+            border:none;
+            background:${loan.status === "Paid" ? "#fef3c7" : "#dcfce7"};
+            color:${loan.status === "Paid" ? "#92400e" : "#166534"};
+            padding:6px 10px;
+            border-radius:6px;
+            cursor:pointer;
+            margin-right:6px;
+        ">
+        ${loan.status === "Paid" ? "Mark Pending" : "Mark Paid"}
+    </button>
+
+    <button
+        onclick="deleteLoan(${loan.id})"
+        style="
+            border:none;
+            background:#fee2e2;
+            color:#dc2626;
+            padding:6px 10px;
+            border-radius:6px;
+            cursor:pointer;
+        ">
+        Delete
+    </button>
+</td>
+
+
+        `;
+
+        tableBody.appendChild(row);
+
+    });
+
+}
+
+
+// =====================================
+// SUMMARY
+// =====================================
+
+
+function updateSummary(loans) {
+    let borrowed = 0;
+    let lent = 0;
+
+    loans.forEach(function(loan) {
+        // Count only loans that are still pending
+        if (loan.status !== "Pending") {
+            return;
+        }
+
+        const amount = Number(loan.amount);
+
+        if (loan.type === "Borrowed") {
+            borrowed += amount;
+        } else if (loan.type === "Lent") {
+            lent += amount;
+        }
+    });
+
+    document.getElementById("borrowedAmount").textContent =
+        "₹" + borrowed.toFixed(2);
+
+    document.getElementById("lentAmount").textContent =
+        "₹" + lent.toFixed(2);
+
+    // Positive = net amount you owe; negative = net amount owed to you
+    document.getElementById("outstandingAmount").textContent =
+        "₹" + (borrowed - lent).toFixed(2);
+}
+
+
+// =====================================
+// ADD LOAN
+// =====================================
+
+document.getElementById("loanForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const type =
+            document.querySelector(
+                'input[name="loanType"]:checked'
+            ).value;
+
+        const person =
+            document.getElementById("person").value.trim();
+
+        const amount =
+            Number(document.getElementById("amount").value);
+
+        const loanDate =
+            document.getElementById("loanDate").value;
+
+        const dueDate =
+            document.getElementById("dueDate").value;
+
+        const description =
+            document.getElementById("description").value.trim();
+
+
+        if (!person || !amount || !loanDate) {
+
+            alert("Please fill in all required fields.");
+
+            return;
+        }
+
+
+        const loanData = {
+
+
+
+            loanType: type,
+
+            person: person,
+
+            amount: amount,
+
+            loanDate: loanDate,
+
+            dueDate: dueDate,
+
+            description: description
+
+        };
+
+
+        console.log("Sending loan:", loanData);
+
+
+        try {
+
+            const response = await fetch(
+                `${BASE_URL}/loans`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(loanData)
+                }
+            );
+
+            if (response.status === 401) {
+                redirectToLogin();
+                return;
+            }
+
+
+            const data = await response.json();
+
+            console.log("Server response:", data);
+
+
+            if (!data.success) {
+
+                alert(
+                    "Failed to add loan:\n" +
+                    data.message
+                );
+
+                return;
+            }
+
+
+            alert("Loan / Debt added successfully!");
+
+
+            // Clear form
+            document.getElementById("loanForm").reset();
+
+            document.getElementById("loanDate").value = today;
+
+
+            // Reload history
+            await loadLoans();
+
+        }
+        catch (error) {
+
+            console.error("POST /loans error:", error);
+
+            alert(
+                "Could not connect to the Java server.\n\n" +
+                "Make sure the application is running on Tomcat."
+            );
+
+        }
+
+    }
+);
+
+
+
+
+async function updateLoanStatus(id, currentStatus) {
+    const newStatus =
+        currentStatus === "Paid" ? "Pending" : "Paid";
+
+    try {
+        const response = await fetch(`${BASE_URL}/loans`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id: id,
+
+                status: newStatus
+            })
+        });
+
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            alert(data.message || "Could not update loan status.");
+            return;
+        }
+
+        await loadLoans();
+
+    } catch (error) {
+        console.error("Loan status update error:", error);
+        alert("Could not connect to the Java server.");
+    }
+}
+
+
+
+// =====================================
+// DELETE LOAN
+// =====================================
+
+async function deleteLoan(id) {
+
+    if (!confirm("Delete this loan/debt record?")) {
+        return;
+    }
+
+
+    try {
+
+        const response = await fetch(
+            `${BASE_URL}/loans?id=${encodeURIComponent(id)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+
+            alert(data.message || "Delete failed");
+
+            return;
+        }
+
+
+        await loadLoans();
+
+    }
+    catch (error) {
+
+        console.error("Delete error:", error);
+
+        alert("Could not connect to the Java server.");
+
+    }
+
+}
+
+
+// =====================================
+// LOGOUT
+// =====================================
+
+    async function logout() {
+
+        try {
+            await fetch(`${BASE_URL}/logout`, {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
+
+        window.location.replace(`${BASE_URL}/login.html`);
+    }
+
+
+// =====================================
+// INITIAL LOAD
+// =====================================
+
+loadLoans();
+
+</script>
+
+            
+
+
+</body>
+</html>

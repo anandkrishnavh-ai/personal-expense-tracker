@@ -1,0 +1,36 @@
+# IDE configuration
+.idea/
+.vscode/
+*.iml
+
+# Java and Maven generated files
+target/
+out/
+*.class
+*.jar
+*.war
+
+# Private application data
+data/
+users.txt
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Backup files
+*.bak
+*.backup*
+*.before-*
+*.old
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Legacy implementation
+/front end/
+/back end/schema.sql
+/back end/src/main/java/server/LoginServer.java

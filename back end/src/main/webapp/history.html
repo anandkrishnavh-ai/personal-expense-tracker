@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTrack - History</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="history-page">
+
+<div class="app">
+
+    <!-- Sidebar -->
+   
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <div>
+                <h2>ExpenseTrack</h2>
+                <span>Finance Manager</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">MAIN</p>
+
+            <a href="dashboard" class="nav-item">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="expenses.html" class="nav-item">
+                <span>💸</span>
+                Expenses
+            </a>
+
+            <a href="history.html" class="nav-item active">
+                <span>📜</span>
+                History
+            </a>
+
+            <p class="nav-title">MANAGEMENT</p>
+
+            <a href="income.html" class="nav-item">
+                <span>💰</span>
+                Income
+            </a>
+
+            <a href="loans.html" class="nav-item">
+                <span>🏦</span>
+                Loans &amp; Debts
+            </a>
+
+            <a href="categories.html" class="nav-item">
+                <span>🏷️</span>
+                Categories
+            </a>
+
+            <p class="nav-title">ANALYSIS</p>
+
+            <a href="reports.html" class="nav-item">
+                <span>📊</span>
+                Reports
+            </a>
+
+            <p class="nav-title">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                Profile
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Expense History</h1>
+                <p>View and manage all your previous expenses.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">U</div>
+                <span id="usernameDisplay">User</span>
+            </div>
+        </header>
+
+
+        <!-- Filters -->
+        <section class="card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>Search, filter and review your expenses.</p>
+                </div>
+            </div>
+
+            <div class="history-filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search expenses..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="date" id="dateFilter">
+
+                <button onclick="clearFilters()" class="secondary-btn">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- History Table -->
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                Loading expenses...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Summary -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Transactions</span>
+                <strong id="totalTransactions">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Total Spent</span>
+                <strong id="totalSpent">₹0.00</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Average Expense</span>
+                <strong id="averageExpense">₹0.00</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const BASE_URL = window.location.pathname.substring(
+        0,
+        window.location.pathname.lastIndexOf("/")
+    );
+
+    function redirectToLogin() {
+        window.location.replace(`${BASE_URL}/login.html`);
+    }
+
+let allExpenses = [];
+
+
+/* Load expenses from Java backend */
+async function loadHistory() {
+
+    try {
+
+        const response =
+            await fetch(
+                `${BASE_URL}/expenses`
+            );
+
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
+        const data = await response.json();
+
+if (!response.ok || !data.success || !Array.isArray(data.expenses)) {
+    console.error("Invalid expense data:", data);
+
+    document.getElementById("historyTableBody").innerHTML = `
+        <tr>
+            <td colspan="4" class="empty-message">
+                Unable to load expenses. Please try refreshing the page.
+            </td>
+        </tr>
+    `;
+    return;
+}
+
+allExpenses = data.expenses;
+
+displayExpenses(allExpenses);
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("historyTableBody").innerHTML =
+            `<tr>
+                <td colspan="4" class="empty-message">
+                    Unable to connect to the server.
+                </td>
+            </tr>`;
+    }
+}
+
+
+/* Display expenses */
+function displayExpenses(expenses) {
+
+    const tableBody =
+        document.getElementById("historyTableBody");
+
+    tableBody.innerHTML = "";
+
+    if (expenses.length === 0) {
+
+        tableBody.innerHTML =
+            `<tr>
+                <td colspan="4" class="empty-message">
+                    No expenses found.
+                </td>
+            </tr>`;
+
+    } else {
+
+        expenses.forEach(expense => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHtml(expense.title)}</td>
+
+                <td>
+                    <span class="category-badge">
+                        ${escapeHtml(expense.category)}
+                    </span>
+                </td>
+
+                <td>₹${Number(expense.amount).toFixed(2)}</td>
+
+                <td>${escapeHtml(expense.date)}</td>
+            `;
+
+            tableBody.appendChild(row);
+
+        });
+    }
+
+    updateSummary(expenses);
+}
+
+
+/* Summary calculations */
+function updateSummary(expenses) {
+
+    const total =
+        expenses.reduce(
+            (sum, expense) =>
+                sum + Number(expense.amount),
+            0
+        );
+
+    const average =
+        expenses.length > 0
+            ? total / expenses.length
+            : 0;
+
+    document.getElementById("totalTransactions")
+        .textContent = expenses.length;
+
+    document.getElementById("totalSpent")
+        .textContent = `₹${total.toFixed(2)}`;
+
+    document.getElementById("averageExpense")
+        .textContent = `₹${average.toFixed(2)}`;
+}
+
+
+/* Search + filters */
+function filterExpenses() {
+
+    const search =
+        document.getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+    const category =
+        document.getElementById("categoryFilter")
+            .value;
+
+    const date =
+        document.getElementById("dateFilter")
+            .value;
+
+    const filtered =
+        allExpenses.filter(expense => {
+
+            const matchesSearch =
+                expense.title
+                    .toLowerCase()
+                    .includes(search);
+
+            const matchesCategory =
+                !category ||
+                expense.category === category;
+
+            const matchesDate =
+                !date ||
+                expense.date === date;
+
+            return (
+                matchesSearch &&
+                matchesCategory &&
+                matchesDate
+            );
+        });
+
+    displayExpenses(filtered);
+}
+
+
+/* Clear filters */
+function clearFilters() {
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("categoryFilter").value = "";
+    document.getElementById("dateFilter").value = "";
+
+    displayExpenses(allExpenses);
+}
+
+
+/* Prevent HTML injection */
+function escapeHtml(value) {
+
+    const div = document.createElement("div");
+
+    div.textContent = value;
+
+    return div.innerHTML;
+}
+
+
+/* Logout */
+    async function logout() {
+
+        try {
+            await fetch(`${BASE_URL}/logout`, {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
+
+        window.location.replace(`${BASE_URL}/login.html`);
+    }
+
+
+/* Filter events */
+document
+    .getElementById("searchInput")
+    .addEventListener("input", filterExpenses);
+
+document
+    .getElementById("categoryFilter")
+    .addEventListener("change", filterExpenses);
+
+document
+    .getElementById("dateFilter")
+    .addEventListener("change", filterExpenses);
+
+
+/* Start */
+loadHistory();
+
+</script>
+
+</body>
+</html>

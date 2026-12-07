@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Expenses</title>
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+        /* Expenses page additions - uses the existing dashboard design system */
+
+        .expense-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .expense-page-header h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .expense-page-header p {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .expense-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .expense-stat {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .expense-stat-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .expense-stat span {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .expense-stat strong {
+            font-size: 24px;
+        }
+
+        .expense-tools {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .expense-tools input,
+        .expense-tools select {
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid #d7dee9;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+        }
+
+        .expense-tools input:focus,
+        .expense-tools select:focus {
+            border-color: #2563eb;
+        }
+
+        .expense-form {
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+        }
+
+        .expense-form input,
+        .expense-form select {
+            background: white;
+        }
+
+        .form-message {
+            margin-top: 12px;
+            font-size: 13px;
+            min-height: 18px;
+        }
+
+        .form-message.success {
+            color: #15803d;
+        }
+
+        .form-message.error {
+            color: #dc2626;
+        }
+
+        .delete-expense-btn {
+            border: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 7px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .delete-expense-btn:hover {
+            background: #fecaca;
+        }
+
+        .amount-cell {
+            font-weight: 600;
+        }
+
+        .expense-count {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 1100px) {
+            .expense-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .expense-form .primary-action {
+                width: fit-content;
+            }
+
+            .expense-tools {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .expense-stats {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .expense-stats,
+            .expense-tools,
+            .expense-form {
+                grid-template-columns: 1fr;
+            }
+
+            .expense-page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <div>
+                <h2>ExpenseTrack</h2>
+                <span>Finance Manager</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">MAIN</p>
+
+            <a href="dashboard" class="nav-item">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="expenses.html" class="nav-item active">
+                <span>💸</span>
+                Expenses
+            </a>
+
+            <a href="history.html" class="nav-item">
+                <span>📜</span>
+                History
+            </a>
+
+            <p class="nav-title">MANAGEMENT</p>
+
+            <a href="income.html" class="nav-item">
+                <span>💰</span>
+                Income
+            </a>
+
+            <a href="loans.html" class="nav-item">
+                <span>🏦</span>
+                Loans &amp; Debts
+            </a>
+
+            <a href="categories.html" class="nav-item">
+                <span>🏷️</span>
+                Categories
+            </a>
+
+            <p class="nav-title">ANALYSIS</p>
+
+            <a href="reports.html" class="nav-item">
+                <span>📊</span>
+                Reports
+            </a>
+
+            <p class="nav-title">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                Profile
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">
+                🚪 Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="main-header">
+
+            <div>
+                <h1>Expenses</h1>
+                <p>Manage and track your spending.</p>
+            </div>
+
+            <div class="user-area">
+
+                <div class="notification">
+                    🔔
+                </div>
+
+                <div class="user-info">
+                    <strong id="usernameDisplay">User</strong>
+                    <span>Personal Account</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard-section">
+
+            <!-- PAGE INTRO -->
+            <div class="expense-page-header">
+
+                <div>
+                    <h2>Expense Management</h2>
+                    <p>Add new expenses and review your spending history.</p>
+                </div>
+
+                <button
+                    class="primary-action"
+                    onclick="document.getElementById('expenseTitle').focus()">
+                    + Add Expense
+                </button>
+
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="expense-stats">
+
+                <div class="expense-stat">
+                    <div class="expense-stat-icon">💸</div>
+                    <span>Total Expenses</span>
+                    <strong id="totalExpenses">₹0.00</strong>
+                </div>
+
+                <div class="expense-stat">
+                    <div class="expense-stat-icon">📅</div>
+                    <span>This Month</span>
+                    <strong id="monthlyExpenses">₹0.00</strong>
+                </div>
+
+                <div class="expense-stat">
+                    <div class="expense-stat-icon">🧾</div>
+                    <span>Number of Expenses</span>
+                    <strong id="expenseCount">0</strong>
+                </div>
+
+            </div>
+
+            <!-- ADD EXPENSE -->
+            <section class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Add Expense</h3>
+                        <p>Record something you spent money on.</p>
+                    </div>
+                </div>
+
+                <form id="expenseForm" class="expense-form">
+
+                    <input
+                        type="text"
+                        id="expenseTitle"
+                        placeholder="What did you spend on?"
+                        maxlength="100"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="expenseAmount"
+                        placeholder="Amount (₹)"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <select id="expenseCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <input
+                        type="date"
+                        id="expenseDate"
+                        required
+                    >
+
+                    <button type="submit" class="primary-action">
+                        Add Expense
+                    </button>
+
+                </form>
+
+                <div id="formMessage" class="form-message"></div>
+
+            </section>
+
+            <!-- FILTERS -->
+            <section class="card" style="margin-top: 24px;">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Find Expenses</h3>
+                        <p>Search and filter your recorded expenses.</p>
+                    </div>
+                </div>
+
+                <div class="expense-tools">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by title or category..."
+                    >
+
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                    </select>
+
+                    <select id="filterMonth">
+                        <option value="">All Dates</option>
+                        <option value="current">This Month</option>
+                        <option value="previous">Last Month</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+            <!-- EXPENSE HISTORY -->
+            <section class="card" style="margin-top: 24px;">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Expense History</h3>
+                        <p>Your recorded expenses.</p>
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="expense-table">
+
+                        <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="expenseTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="emptyMessage" class="empty-message">
+                    No expenses added yet.
+                </p>
+
+                <p id="expenseCountText" class="expense-count"></p>
+
+            </section>
+
+        </section>
+
+        <footer>
+            © 2026 Personal Expense Tracker &amp; Budget Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="expenses.js"></script>
+
+</body>
+</html>
